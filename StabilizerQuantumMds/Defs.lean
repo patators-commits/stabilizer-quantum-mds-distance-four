@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.Trace.Defs
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import StabilizerQuantumMds.Defs
 public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -31,7 +30,14 @@ lemma pulse_sum {p : ℕ} [Fact p.Prime]
       refine sum_congr rfl ?_
       intro x _
       split
-      · next hx => simp [pulse, (hL x).mp hx]
+      · next hx =>
+        calc
+          _ = ∑ _y : H, ((p : ℤ) - 1) := by
+            refine sum_congr rfl ?_
+            intro y _
+            rw [(hL x).mp hx y, pulse, if_pos rfl]
+          _ = _ := by
+            rw [sum_const, card_univ, nsmul_eq_mul]
       · next hx =>
         obtain ⟨a, ha⟩ := not_forall.mp (mt (hL x).mpr hx)
         let f : H →+ ZMod p :=
@@ -229,6 +235,22 @@ lemma exchange (hp : p.Prime)
   · rw [gv x hx]
     exact eo x
 
+lemma exists_subset_cardinality_eq {α : Type} {s : Finset α}
+    {r : ℕ} (h : r ≤ s.card) :
+    ∃ t : Finset α, t ⊆ s ∧ t.card = r := by
+  classical
+  induction r with
+  | zero => exact ⟨∅, empty_subset _, card_empty⟩
+  | succ r ih =>
+    obtain ⟨t, hts, ht⟩ := ih (by omega)
+    have hpos : 0 < (s \ t).card := by
+      rw [card_sdiff_of_subset hts]
+      omega
+    obtain ⟨a, ha⟩ := card_pos.mp hpos
+    obtain ⟨has, hat⟩ := mem_sdiff.mp ha
+    refine ⟨insert a t, insert_subset_iff.mpr ⟨has, hts⟩, ?_⟩
+    rw [card_insert_of_notMem hat, ht]
+
 lemma separation (hp : p.Prime)
     (h : IsStabilizerQMDS p C k (m + 3))
     (s : Finset (Fin n)) (hs : s.card = m + 2)
@@ -396,11 +418,17 @@ lemma projection (p : ℕ) [Algebra (ZMod p) F]
     · simp [fiber i (by simp [his, hit]) 0, his, hit]
   have mass : (∑ x ∈ row C s t u, (zeros x).card) =
       Nat.card F ^ 2 * s.card + ((s ∪ t)ᶜ).card := by
+    have hmem (D : Finset (Fin n)) (c : ℕ) :
+        (∑ i : Fin n, if i ∈ D then c else 0) = D.card * c := by
+      have hf : (univ.filter fun i => i ∈ D) = D := by
+        ext i
+        simp only [mem_filter, mem_univ, true_and]
+      rw [← sum_filter, hf, sum_const, smul_eq_mul]
     simp only [zeros, card_filter]
     rw [sum_comm]
     simp_rw [← card_filter, counts]
-    rw [sum_add_distrib, ← sum_filter, ← sum_filter]
-    simp [smul_eq_mul, mul_comm]
+    rw [sum_add_distrib, hmem s, hmem (s ∪ t)ᶜ, mul_one,
+      mul_comm s.card]
   rw [card_compl, Fintype.card_fin, hst] at mass
   omega
 

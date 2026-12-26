@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuantumMDS.quantum_mds_partial",
+    "QuantumMDS.quantum_mds_le_four",
+    "QuantumMDS.quantum_mds_iff_residual"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

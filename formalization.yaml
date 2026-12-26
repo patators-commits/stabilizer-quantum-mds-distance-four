@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Huber-Grassl Stabilizer Quantum MDS Bound for Minimum Distances Three and Four and Residual Window Reduction"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the Huber-Grassl Quantum MDS conjecture (arXiv:1907.07733, Conjecture 12) for all stabilizer QMDS codes of minimum distance 3 <= d <= 4 over arbitrary finite fields (including the even-characteristic [[q^2 + 2, q^2 - 4, 4]]_q exception), and confining any hypothetical d >= 5 violation to the narrow window q^2 + 2 <= n <= q^2 + d - 3.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["quant-ph", "cs.IT", "math.CO"]
+  msc2020: ["81P70", "94B27", "51E21"]
+
+sources:
+  - title: "Quantum Codes of Maximal Distance and Highly Entangled Subspaces"
+    authors:
+      - "Felix Huber"
+      - "Markus Grassl"
+    id: "https://arxiv.org/abs/1907.07733"
+    type: "paper"
+    location: "Quantum 4, 284 (2020); arXiv:1907.07733, Conjecture 12"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves the full Huber-Grassl stabilizer QMDS bound for 3 <= d <= 4 and eliminates the top endpoint n = q^2 + d - 2 for all d >= 5."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4.37.1 formalization of QuantumMDS.quantum_mds_partial, QuantumMDS.quantum_mds_le_four, QuantumMDS.quantum_mds_iff_residual using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Additive character pulse projection over ZMod p, projective line/plane incidence counting, and mod-3 parity-divisibility elimination.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Clean-room specification audit paired with multi-agent invariant construction."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes the exact definitions of the underlying research specification."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via frozen specification guard and 3-kernel lake comparator (Lean v4.37.1, NanoDa, con-ron)."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Huber-Grassl stabilizer Quantum MDS bound for 3 <= d <= 4"
+      lean: "QuantumMDS.quantum_mds_le_four"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof across all finite fields F_q."
+    - source: "Residual window reduction q^2 + 2 <= n <= q^2 + d - 3 for d >= 5"
+      lean: "QuantumMDS.quantum_mds_partial"
+      module: "Solution"
+      status: "proved"
+      note: "Eliminates n >= q^2 + d - 2 across all primes p."
+    - source: "Exact equivalence between Huber-Grassl Conjecture 12 and emptiness of the d >= 5 residual window"
+      lean: "QuantumMDS.quantum_mds_iff_residual"
+      module: "Solution"
+      status: "proved"
+      note: "Bidirectional characterization."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."

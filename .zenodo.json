@@ -1,0 +1,32 @@
+{
+  "title": "Huber-Grassl Stabilizer Quantum MDS Bound for Minimum Distances Three and Four and Residual Window Reduction",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the Huber-Grassl Quantum MDS conjecture (arXiv:1907.07733, Conjecture 12) for all stabilizer QMDS codes of minimum distance 3 <= d <= 4 over arbitrary finite fields (including the even-characteristic [[q^2 + 2, q^2 - 4, 4]]_q exception), and confining any hypothetical d >= 5 violation to the narrow window q^2 + 2 <= n <= q^2 + d - 3.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "quantum error-correcting codes",
+    "Quantum MDS conjecture",
+    "stabilizer codes",
+    "symplectic trace"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/stabilizer-quantum-mds-distance-four",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
